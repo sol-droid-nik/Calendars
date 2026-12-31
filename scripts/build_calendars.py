@@ -35,9 +35,8 @@ m = re.search(r"(20\d{2})", EXCEL_PATH.name)
 BASE_YEAR = int(m.group(1)) if m else datetime.now(TZ).year
 print("BASE_YEAR:", BASE_YEAR)
 
-
 def extract_year_from_text(s: str):
-    m = re.search(r"\b(20\d{2})\b", str(s))
+    m = re.search(r"(?<!\d)(20\d{2})(?!\d)", str(s))
     return int(m.group(1)) if m else None
 
 
